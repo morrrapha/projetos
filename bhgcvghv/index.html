@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Video Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <!-- Swiper.js CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="noise">
+    <div class="relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- SECTION 1 START -->
+            <div class="w-full">
+                <header class="py-4 flex items-center justify-between">
+                    <nav class="glass-nav flex items-center gap-2">
+                        <a href="#" class="btn p-2.5 bg-white/5 rounded-full hover:bg-white/10"><svg width="20"
+                                height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M10 0L12.9282 7.0718L20 10L12.9282 12.9282L10 20L7.0718 12.9282L0 10L7.0718 7.0718L10 0Z"
+                                    fill="white" />
+                            </svg></a>
+                        <a href="#" class="btn nav-btn active">Pricing</a>
+                        <a href="#" class="btn nav-btn">Insights</a>
+                        <a href="#" class="btn nav-btn">Affiliates</a>
+                        <a href="#" class="btn nav-btn">Guide</a>
+                    </nav>
+                    <div class="flex items-center gap-4"><button class="btn learn-more-btn">Learn More <i
+                                data-feather="arrow-right" class="w-4 h-4"></i></button></div>
+                </header>
+                <main class="text-center pt-4 sm:pt-8 pb-6 sm:pb-12">
+                    <div
+                        class="inline-flex items-center gap-2 bg-gray-500/10 border border-gray-500/20 rounded-full px-3 py-1 mb-4">
+                        <i data-feather="unlock" class="w-4 h-4 text-purple-400"></i><span
+                            class="text-sm text-gray-300">Unlock Your Creative Potential</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-snug">Fastest & Easiest
+                        Way <br> to Generate Short <span class="text-gradient">Videos</span></h1>
+                    <p class="mt-4 text-base sm:text-lg text-gray-400 max-w-2xl mx-auto">Generate unlimited short videos
+                        at once with automatic captions, effects, backgrounds, and music.</p>
+                    <div class="mt-6"><button class="btn btn-primary px-8 py-3">Start 7 Days Trial <i
+                                data-feather="arrow-right" class="w-5 h-5 opacity-70"></i></button></div>
+                </main>
+                <section class="card-glass w-full max-w-5xl mx-auto">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+                        <div class="flex flex-col gap-4">
+                            <div class="flex items-center gap-3"><svg class="w-6 h-6 text-purple-400"
+                                    viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                </svg>
+                                <h2 class="text-xl font-bold">Turn your Text into Video</h2>
+                            </div>
+                            <div class="flex flex-col gap-2 text-left"><label for="video-type"
+                                    class="text-sm font-medium text-gray-400">Select video type</label><select
+                                    id="video-type"
+                                    class="bg-[#2a2734] border border-[#3e3a4a] rounded-lg px-4 py-2.5 w-full text-white appearance-none bg-no-repeat bg-right-4"
+                                    style="background-image: url('data:image/svg+xml;charset=utf-8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22%23a09fb3%22&gt;&lt;path d=%22M4.586 5.586L8 9.001l3.414-3.415a.999.999 0 111.414 1.414l-4 4a.999.999 0 01-1.414 0l-4-4a.999.999 0 011.414-1.414z%22/&gt;&lt;/svg&gt;');">
+                                    <option>I want Explainer Videos</option>
+                                </select></div>
+                            <div class="flex flex-col gap-2 text-left"><label for="prompt"
+                                    class="text-sm font-medium text-gray-400">Write your #Prompt in your
+                                    language</label><textarea id="prompt" rows="4"
+                                    class="bg-[#2a2734] border border-[#3e3a4a] rounded-lg px-4 py-2.5 w-full text-white resize-none"
+                                    placeholder="Imagine a playful elephant calf skating on snow..."></textarea></div>
+                            <button
+                                class="btn bg-gradient-to-r from-[#5031AA] to-[#7950f2] w-full py-3 text-white shadow-lg shadow-[#583cc2]/30"><i
+                                    data-feather="zap" class="w-5 h-5"></i>Generate</button>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <div class="flex gap-3">
+                                <div class="grid grid-cols-5 gap-2 flex-grow">
+                                    <div class="col-span-3 rounded-xl overflow-hidden aspect-w-1 aspect-h-1"><img
+                                            src="https://placehold.co/400x400/1C1A24/ffffff?text=V%C3%ADdeo+Principal"
+                                            alt="Vídeo principal de um elefante" class="w-full h-full object-cover">
+                                    </div>
+                                    <div class="col-span-2 flex flex-col gap-2">
+                                        <div class="rounded-xl overflow-hidden aspect-w-16 aspect-h-9"><img
+                                                src="https://placehold.co/320x180/1C1A24/ffffff?text=V%C3%ADdeo+1"
+                                                alt="Vídeo secundário de um elefante 1"
+                                                class="w-full h-full object-cover"></div>
+                                        <div class="rounded-xl overflow-hidden aspect-w-16 aspect-h-9"><img
+                                                src="https://placehold.co/320x180/1C1A24/ffffff?text=V%C3%ADdeo+2"
+                                                alt="Vídeo secundário de um elefante 2"
+                                                class="w-full h-full object-cover"></div>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-2 p-1 bg-black/20 rounded-full border border-white/10">
+                                    <button class="tool-btn"><svg class="w-5 h-5 text-gray-400" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path
+                                                d="M12 22a4.5 4.5 0 0 0 4.5-4.5H12v-4.5H7.5A4.5 4.5 0 0 0 12 22zM7.5 13H12V8.5A4.5 4.5 0 0 0 7.5 4H3v4.5A4.5 4.5 0 0 0 7.5 13zM16.5 13H12V8.5A4.5 4.5 0 0 1 16.5 4H21v4.5A4.5 4.5 0 0 1 16.5 13z">
+                                            </path>
+                                        </svg></button><button class="tool-btn"><i data-feather="sliders"
+                                            class="w-5 h-5 text-gray-400"></i></button><button class="tool-btn"><i
+                                            data-feather="layers" class="w-5 h-5 text-gray-400"></i></button><button
+                                        class="tool-btn"><svg class="w-5 h-5 text-gray-400" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path
+                                                d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3m1-9h6">
+                                            </path>
+                                            <path d="M12 8l-2 4 2 4"></path>
+                                        </svg></button><button class="tool-btn"><i data-feather="sparkles"
+                                            class="w-5 h-5 text-gray-400"></i></button><button class="tool-btn"><svg
+                                            class="w-5 h-5 text-gray-400" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path
+                                                d="M21.25 8.25l-2.5-3-2.5-3-2.5 3-2.5 3h5l2.5 3 2.5-3zM2.75 15.75l2.5 3 2.5 3 2.5-3 2.5-3h-5l-2.5-3-2.5 3z">
+                                            </path>
+                                        </svg></button><button class="tool-btn"><svg class="w-5 h-5 text-gray-400"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M13.5 6l-4 4-4 4h13l4-4 4-4h-5m-4 12l4-4 4-4"></path>
+                                        </svg></button>
+                                </div>
+                            </div>
+                            <div class="waveform" aria-hidden="true"></div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-white/10 flex items-center justify-center">
+                        <div class="flex items-center gap-3 p-1">
+                            <div class="flex items-center gap-2 bg-black/20 px-3 py-1.5 rounded-full"><i
+                                    data-feather="mic" class="w-4 h-4 text-purple-400"></i> AI Voice</div>
+                            <div class="w-1.5 h-1.5 bg-purple-400 rounded-full"></div>
+                            <div class="flex items-center gap-2 bg-black/20 px-3 py-1.5 rounded-full"><i
+                                    data-feather="image" class="w-4 h-4 text-purple-400"></i> AI Backgrounds</div>
+                            <div class="w-1.5 h-1.5 bg-purple-400 rounded-full"></div>
+                            <div class="flex items-center gap-2 bg-black/20 px-3 py-1.5 rounded-full"><i
+                                    data-feather="file-text" class="w-4 h-4 text-purple-400"></i> AI Script Generator
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <div class="pb-8"></div>
+            </div>
+            <!-- SECTION 1 END -->
+        </div>
+
+        <!-- SECTION 2 START -->
+        <section class="py-16 section-2-bg relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full z-0">
+                <div class="sparkle"
+                    style="top: 15%; left: 8%; animation-delay: 0s; width: 15px; height: 15px; box-shadow: 0 0 15px 5px white;">
+                </div>
+                <div class="sparkle"
+                    style="top: 25%; left: 90%; animation-delay: 1s; width: 8px; height: 8px; background-color: #A979F7; box-shadow: 0 0 15px 5px #A979F7;">
+                </div>
+                <div class="sparkle"
+                    style="top: 60%; left: 12%; animation-delay: 2s; width: 12px; height: 12px; background-color: #A979F7; box-shadow: 0 0 15px 5px #A979F7;">
+                </div>
+                <div class="sparkle"
+                    style="top: 80%; left: 85%; animation-delay: 3s; width: 15px; height: 15px; box-shadow: 0 0 15px 5px white;">
+                </div>
+                <div class="sparkle"
+                    style="top: 40%; left: 55%; animation-delay: 0.5s; width: 8px; height: 8px; background-color: #A979F7; box-shadow: 0 0 15px 5px #A979F7;">
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                <div
+                    class="inline-flex items-center gap-2 bg-purple-500/20 border border-purple-500/30 rounded-full px-4 py-1.5 mb-6">
+                    <span class="text-sm font-medium text-purple-300">Infinite Possibilities</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold flex items-center justify-center gap-4"><svg
+                        class="w-8 h-8 -mt-2" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M16.9999 0L22.9566 11.0434L33.9999 17L22.9566 22.9566L16.9999 34L11.0433 22.9566L-0.00012207 17L11.0433 11.0434L16.9999 0Z"
+                            fill="white" />
+                    </svg>Solana NFT Collect Your Favorite</h2>
+                <h1 class="text-6xl md:text-8xl font-bold text-gradient my-2">Digital NTF</h1>
+                <p class="text-lg text-gray-400 max-w-xl mx-auto mb-12">All Solana NFTs in one Place. Connect with us
+                    for newest feature releases, NFT announcements, drops and tips & tricks.</p>
+                <div class="swiper swiper-coverflow">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="slide-card-wrapper">
+                                <div class="slide-card"><img src="1.jpg" alt=""></div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="slide-card-wrapper">
+                                <div class="slide-card"><img src="2.jpg" alt=""></div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="slide-card-wrapper">
+                                <div class="slide-card"><img src="4.jpg" alt=""></div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="slide-card-wrapper">
+                                <div class="slide-card"><img src="5.jpg" alt=""></div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="slide-card-wrapper">
+                                <div class="slide-card"><img src="6.jpg" alt=""></div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="slide-card-wrapper">
+                                <div class="slide-card"><img src="6.jpg" alt=""></div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="slide-card-wrapper">
+                                <div class="slide-card"><img src="7.jpg" alt=""></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative flex justify-center items-center mt-8 gap-8">
+                    <div class="swiper-button-prev swiper-nav-btn static"></div>
+                    <div class="flex items-center -space-x-4"><img
+                            class="w-12 h-12 rounded-full border-2 border-gray-800"
+                            src="https://placehold.co/48x48/FFC107/000000?text=U1" alt=""><img
+                            class="w-12 h-12 rounded-full border-2 border-gray-800"
+                            src="https://placehold.co/48x48/4CAF50/000000?text=U2" alt=""><img
+                            class="w-12 h-12 rounded-full border-2 border-gray-800"
+                            src="https://placehold.co/48x48/2196F3/000000?text=U3" alt=""></div>
+                    <div class="text-left">
+                        <p class="font-bold text-white text-2xl">47M+</p>
+                        <p class="text-sm text-gray-400 flex items-center gap-1.5"><span
+                                class="w-2 h-2 bg-purple-500 rounded-full"></span> Zone</p>
+                    </div>
+                    <div class="swiper-button-next swiper-nav-btn static"></div>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 2 END -->
+
+        <!-- SECTION 3 START -->
+        <section class="py-24 section-3-bg relative overflow-hidden">
+            <div class="scrolling-banner-container">
+                <div class="scrolling-banner"
+                    style="transform: translate(-50%, -50%) rotate(-6deg); top: 50%; left: 50%;">
+                    <div class="scrolling-banner-inner">
+                        <span class="text-2xl font-bold flex items-center gap-4">NFTS.ART <svg width="24" height="24"
+                                viewBox="0 0 24 24" fill="currentColor" class="text-purple-300">
+                                <path
+                                    d="M12 2L9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2z" />
+                            </svg></span>
+                        <span class="text-2xl font-bold flex items-center gap-4">NFTS.ART <svg width="24" height="24"
+                                viewBox="0 0 24 24" fill="currentColor" class="text-purple-300">
+                                <path
+                                    d="M12 2L9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2z" />
+                            </svg></span>
+                        <span class="text-2xl font-bold flex items-center gap-4">NFTS.ART <svg width="24" height="24"
+                                viewBox="0 0 24 24" fill="currentColor" class="text-purple-300">
+                                <path
+                                    d="M12 2L9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2z" />
+                            </svg></span>
+                        <span class="text-2xl font-bold flex items-center gap-4">NFTS.ART <svg width="24" height="24"
+                                viewBox="0 0 24 24" fill="currentColor" class="text-purple-300">
+                                <path
+                                    d="M12 2L9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2z" />
+                            </svg></span>
+                        <span class="text-2xl font-bold flex items-center gap-4">NFTS.ART <svg width="24" height="24"
+                                viewBox="0 0 24 24" fill="currentColor" class="text-purple-300">
+                                <path
+                                    d="M12 2L9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2z" />
+                            </svg></span>
+                        <span class="text-2xl font-bold flex items-center gap-4">NFTS.ART <svg width="24" height="24"
+                                viewBox="0 0 24 24" fill="currentColor" class="text-purple-300">
+                                <path
+                                    d="M12 2L9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2z" />
+                            </svg></span>
+                        <span class="text-2xl font-bold flex items-center gap-4">NFTS.ART <svg width="24" height="24"
+                                viewBox="0 0 24 24" fill="currentColor" class="text-purple-300">
+                                <path
+                                    d="M12 2L9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2z" />
+                            </svg></span>
+                        <span class="text-2xl font-bold flex items-center gap-4">NFTS.ART <svg width="24" height="24"
+                                viewBox="0 0 24 24" fill="currentColor" class="text-purple-300">
+                                <path
+                                    d="M12 2L9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2z" />
+                            </svg></span>
+                    </div>
+                </div>
+                <div class="scrolling-banner"
+                    style="transform: translate(-50%, -50%) rotate(6deg); top: 50%; left: 50%;">
+                    <div class="scrolling-banner-inner" style="animation-direction: reverse;">
+                        <span class="text-2xl font-bold flex items-center gap-4">NFTS.ART <svg width="24" height="24"
+                                viewBox="0 0 24 24" fill="currentColor" class="text-purple-300">
+                                <path
+                                    d="M12 2L9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2z" />
+                            </svg></span>
+                        <span class="text-2xl font-bold flex items-center gap-4">NFTS.ART <svg width="24" height="24"
+                                viewBox="0 0 24 24" fill="currentColor" class="text-purple-300">
+                                <path
+                                    d="M12 2L9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2z" />
+                            </svg></span>
+                        <span class="text-2xl font-bold flex items-center gap-4">NFTS.ART <svg width="24" height="24"
+                                viewBox="0 0 24 24" fill="currentColor" class="text-purple-300">
+                                <path
+                                    d="M12 2L9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2z" />
+                            </svg></span>
+                        <span class="text-2xl font-bold flex items-center gap-4">NFTS.ART <svg width="24" height="24"
+                                viewBox="0 0 24 24" fill="currentColor" class="text-purple-300">
+                                <path
+                                    d="M12 2L9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2z" />
+                            </svg></span>
+                        <span class="text-2xl font-bold flex items-center gap-4">NFTS.ART <svg width="24" height="24"
+                                viewBox="0 0 24 24" fill="currentColor" class="text-purple-300">
+                                <path
+                                    d="M12 2L9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2z" />
+                            </svg></span>
+                        <span class="text-2xl font-bold flex items-center gap-4">NFTS.ART <svg width="24" height="24"
+                                viewBox="0 0 24 24" fill="currentColor" class="text-purple-300">
+                                <path
+                                    d="M12 2L9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2z" />
+                            </svg></span>
+                        <span class="text-2xl font-bold flex items-center gap-4">NFTS.ART <svg width="24" height="24"
+                                viewBox="0 0 24 24" fill="currentColor" class="text-purple-300">
+                                <path
+                                    d="M12 2L9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2z" />
+                            </svg></span>
+                        <span class="text-2xl font-bold flex items-center gap-4">NFTS.ART <svg width="24" height="24"
+                                viewBox="0 0 24 24" fill="currentColor" class="text-purple-300">
+                                <path
+                                    d="M12 2L9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2z" />
+                            </svg></span>
+                    </div>
+                </div>
+            </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                <div
+                    class="inline-flex items-center gap-2 bg-gray-500/10 border border-gray-500/20 rounded-full px-3 py-1.5 mb-6">
+                    <span class="text-sm font-medium text-gray-300">- How it works -</span>
+                </div>
+                <h1 class="text-5xl md:text-6xl font-bold tracking-tight leading-tight">Turn ideas into <br> short
+                    videos in <span class="text-gradient">seconds.</span></h1>
+                <p class="mt-5 text-lg text-gray-400 max-w-2xl mx-auto">Produce endless short videos instantly.
+                    Automatically generate captions, effects, backgrounds, and music.</p>
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+                    <div class="step-card">
+                        <h3 class="text-xl font-bold mb-4">1. Write & Outline</h3>
+                        <p class="text-gray-400 mb-6">Kick off by crafting a script with a prompt or by choosing from
+                            available template suggestions.</p>
+                        <div class="space-y-4">
+                            <div><label class="text-sm font-medium text-gray-400">Enter Your Story Topic</label><input
+                                    type="text" placeholder="Write a story about Spanish today"
+                                    class="mt-1 bg-[#2a2734] border border-[#3e3a4a] rounded-lg px-4 py-2 w-full"></div>
+                            <div>
+                                <label class="text-sm font-medium text-gray-400">Select Story Tone</label>
+                                <div class="mt-1 flex items-center gap-2"><span
+                                        class="bg-[#2a2734] border border-[#3e3a4a] text-purple-300 text-sm px-3 py-1 rounded-full flex items-center gap-1">Funny
+                                        <i data-feather="x" class="w-4 h-4"></i></span><span
+                                        class="bg-[#2a2734] border border-[#3e3a4a] text-purple-300 text-sm px-3 py-1 rounded-full flex items-center gap-1">Fairy
+                                        <i data-feather="x" class="w-4 h-4"></i></span><span
+                                        class="bg-[#2a2734] border border-[#3e3a4a] text-purple-300 text-sm px-3 py-1 rounded-full flex items-center gap-1">Lullaby
+                                        <i data-feather="x" class="w-4 h-4"></i></span></div>
+                            </div>
+                            <div><label class="text-sm font-medium text-gray-400">Max Words</label><input type="text"
+                                    value="500 words"
+                                    class="mt-1 bg-[#2a2734] border border-[#3e3a4a] rounded-lg px-4 py-2 w-full"></div>
+                        </div>
+                    </div>
+                    <div class="step-card">
+                        <h3 class="text-xl font-bold mb-4">2. Customise & Style</h3>
+                        <p class="text-gray-400 mb-6">Select orientation and pick a background scene and music from free
+                            templates.</p>
+                        <div class="space-y-4">
+                            <div><label class="text-sm font-medium text-gray-400">Video Orientation</label><select
+                                    class="mt-1 bg-[#2a2734] border border-[#3e3a4a] rounded-lg px-4 py-2.5 w-full text-white appearance-none bg-no-repeat bg-right-4"
+                                    style="background-image: url('data:image/svg+xml;charset=utf-8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22%23a09fb3%22&gt;&lt;path d=%22M4.586 5.586L8 9.001l3.414-3.415a.999.999 0 111.414 1.414l-4 4a.999.999 0 01-1.414 0l-4-4a.999.999 0 011.414-1.414z%22/&gt;&lt;/svg&gt;');">
+                                    <option>16:9 Landscape (Youtube Recommended)</option>
+                                </select></div>
+                            <div>
+                                <label class="text-sm font-medium text-gray-400">Select Background</label>
+                                <div class="mt-1 grid grid-cols-3 gap-2"><img
+                                        src="https://placehold.co/100x75/100E16/8B5CF6?text=BG+1"
+                                        class="rounded-lg"><img
+                                        src="https://placehold.co/100x75/100E16/8B5CF6?text=BG+2"
+                                        class="rounded-lg"><img
+                                        src="https://placehold.co/100x75/100E16/8B5CF6?text=BG+3" class="rounded-lg">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="text-sm font-medium text-gray-400">Select Background Sound</label>
+                                <div class="mt-1 flex items-center justify-between text-sm text-gray-400"><span>Beach
+                                        vibin'</span><span>Clear Order</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-card flex flex-col items-center justify-center text-center">
+                        <h3 class="text-xl font-bold mb-4">3. Finish & Export</h3>
+                        <p class="text-gray-400 mb-6">Select the export format and download the generated videos,
+                            script, or narration.</p>
+                        <div class="relative w-48 h-48">
+                            <svg class="w-full h-full" viewBox="0 0 100 100">
+                                <circle class="text-gray-700" stroke-width="4" stroke="currentColor" fill="transparent"
+                                    r="48" cx="50" cy="50" />
+                                <circle class="text-purple-500" stroke-width="4" stroke-linecap="round"
+                                    stroke="currentColor" fill="transparent" r="48" cx="50" cy="50"
+                                    style="stroke-dasharray: 200; stroke-dashoffset: 100;" />
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-20 h-20 bg-purple-500/20 rounded-full flex items-center justify-center"><i
+                                        data-feather="sparkles" class="w-10 h-10 text-purple-300"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 3 END -->
+
+        <!-- SECTION 4 START -->
+        <section class="py-24 section-4-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="relative h-[500px]">
+                    <img src="8.jpg" alt="NFT Collection main image"
+                        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-3xl z-10"
+                        style="width: 350px; height: 500px;">
+                    <img src="9.jpg" alt="NFT Collection sub image 1"
+                        class="absolute top-0 left-0 rounded-3xl" style="width: 150px; height: 150px;">
+                    <img src="10.jpg" alt="NFT Collection sub image 2"
+                        class="absolute bottom-0 right-0 rounded-3xl" style="width: 200px; height: 200px;">
+                    <img src="11.jpg" alt="NFT Collection sub image 3"
+                        class="absolute bottom-10 left-0 rounded-3xl" style="width: 120px; height: 160px;">
+                </div>
+                <div class="text-left">
+                    <div
+                        class="inline-flex items-center gap-2 bg-purple-500/20 border border-purple-500/30 rounded-full px-4 py-1.5 mb-6">
+                        <span class="text-sm font-medium text-purple-300">About Us</span>
+                    </div>
+                    <h2 class="text-5xl font-bold leading-tight">Hight Quality NFT Collections</h2>
+                    <p class="mt-6 text-lg text-gray-400">Probably the premier marketplace for NFT, which are digital
+                        items you can truly own for yourself.</p>
+                    <p class="mt-4 text-gray-400">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
+                        dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa
+                        qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error
+                        sit voluptatem.</p>
+                    <button class="btn btn-primary mt-8 px-8 py-3">More About Us</button>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 4 END -->
+
+        <!-- SECTION 5 START -->
+        <section class="py-24 section-5-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="text-left">
+                    <div
+                        class="inline-flex items-center gap-2 bg-[#2a2734] border border-[#3e3a4a] rounded-full px-3 py-1.5 mb-6">
+                        <span class="text-sm font-medium text-white">#3 Servidor Discord do Mundo</span>
+                    </div>
+                    <h2 class="text-5xl font-bold leading-tight">Faça parte de uma<br>comunidade <span
+                            class="text-cyan-400">criativa</span>! 🌍</h2>
+                    <button class="btn bg-[#5865F2] hover:bg-[#4752c4] mt-8 px-8 py-4 text-lg text-white">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M20.317 4.3698a19.7913 19.7913 0 00-4.9884-1.5142.0744.0744 0 00-.0785.0371a12.111 12.111 0 00-1.2852 2.2922c-2.6569 0-5.2403 0-7.8972 0a12.1311 12.1311 0 00-1.2852-2.2922.0744.0744 0 00-.0785-.0371A19.7913 19.7913 0 003.683 4.3698a.0744.0744 0 00-.0371.0785c.1963 1.4326.6324 3.4828 1.1471 5.434.0371.1156.0371.2312 0 .3468-1.1842 4.082-2.9605 7.4241-2.9605 7.4241a.0744.0744 0 00.0186.097c1.3223 1.041 3.2309 1.9664 5.3255 2.512.0744.0186.1504-.0186.1875-.0744.3711-.7424 1.1842-2.5864 1.1842-2.5864a.0744.0744 0 00-.0558-.097c-.67-.3339-1.2481-.7424-1.7628-1.1842a.0744.0744 0 00-.1122.0371c-.0186.0558-.0186.097-.0186.1504a7.432 7.432 0 00.3339 1.4326c.3339.6324.7979 1.211 1.341 1.707a.0744.0744 0 00.097.0186c3.2123-1.6148 5.419-4.4358 5.419-4.4358a1.86 1.86 0 00-2.134-2.8176.0744.0744 0 00-.0558.0186l-.0186.0186a11.9163 11.9163 0 00-4.4358-1.0781s.0186-.0186.0186-.0186c.0186-.0186 0-.0186.0186-.0371a12.35 12.35 0 004.5298 1.0967.0744.0744 0 00.0558-.0186c1.6519-1.2481 2.8483-3.0349 3.525-4.6238a.0744.0744 0 00-.0186-.097c-.9321-.8345-1.9252-1.5771-2.979-2.255a.0744.0744 0 00-.097.0186c-.5217.5217-.9889 1.06-1.4139 1.6334a.0744.0744 0 00-.0186.0785c.0371.1156.097.2312.1504.3468a12.111 12.111 0 002.5864 3.0163.0744.0744 0 00.097 0c.4287-.3339.8193-.7053 1.1842-1.0967a.0744.0744 0 00.0186-.0785c-.0371-.1156-.0558-.2312-.097-.3468a11.5476 11.5476 0 00-.9889-2.3108.0744.0744 0 00-.0785-.0558z" />
+                        </svg>
+                        Junte-se ao servidor Discord
+                    </button>
+                </div>
+                <div class="relative h-[400px] overflow-hidden avatar-wall">
+                    <div class="flex gap-4 -translate-y-1/4">
+                        <div class="flex flex-col gap-4 w-40 avatar-col">
+                            <img src="14.jpg"
+                                class="rounded-full w-32 h-32"><img
+                                src="15.jpg"
+                                class="rounded-full w-20 h-20 ml-auto"><img
+                                src="16.jpg"
+                                class="rounded-full w-40 h-40"><img
+                                src="17.jpg"
+                                class="rounded-full w-24 h-24"><img
+                                src="18.jpg"
+                                class="rounded-full w-32 h-32"><img
+                                src="13.jpg"
+                                class="rounded-full w-20 h-20 ml-auto"><img
+                                src="12"
+                                class="rounded-full w-40 h-40"><img
+                                src="14.jpg" class="rounded-full w-24 h-24">
+                        </div>
+                        <div class="flex flex-col gap-4 w-40 avatar-col reverse mt-16">
+                            <img src="1.jpg"
+                                class="rounded-full w-36 h-36"><img
+                                src="2.jpg"
+                                class="rounded-full w-24 h-24 ml-8"><img
+                                src="3.jpg"
+                                class="rounded-full w-32 h-32"><img
+                                src="4.jpg"
+                                class="rounded-full w-20 h-20 self-center"><img
+                                src="5.jpg"
+                                class="rounded-full w-36 h-36"><img
+                                src="6.jpg"
+                                class="rounded-full w-24 h-24 ml-8"><img
+                                src="7.jpg"
+                                class="rounded-full w-32 h-32"><img
+                                src="8.jpg"
+                                class="rounded-full w-20 h-20 self-center">
+                        </div>
+                        <div class="flex flex-col gap-4 w-40 avatar-col">
+                            <img src="9.jpg"
+                                class="rounded-full w-32 h-32"><img
+                                src="10.jpg"
+                                class="rounded-full w-40 h-40"><img
+                                src="11.jpg"
+                                class="rounded-full w-20 h-20"><img
+                                src="12.jpg"
+                                class="rounded-full w-36 h-36 ml-auto"><img
+                                src="13.jpg"
+                                class="rounded-full w-32 h-32"><img
+                                src="14.jpg"
+                                class="rounded-full w-40 h-40"><img
+                                src="15.jpg"
+                                class="rounded-full w-20 h-20"><img
+                                src="16.jpg"
+                                class="rounded-full w-36 h-36 ml-auto">
+                        </div>
+                        <div class="flex flex-col gap-4 w-40 avatar-col reverse mt-8">
+                            <img src="17.jpg"
+                                class="rounded-full w-24 h-24 self-center"><img
+                                src="18.jpg"
+                                class="rounded-full w-32 h-32"><img
+                                src="10.jpg"
+                                class="rounded-full w-20 h-20 ml-12"><img
+                                src="11.jpg"
+                                class="rounded-full w-40 h-40"><img
+                                src="12.jpg"
+                                class="rounded-full w-24 h-24 self-center"><img
+                                src="13.jpg"
+                                class="rounded-full w-32 h-32"><img
+                                src="14.jpg"
+                                class="rounded-full w-20 h-20 ml-12"><img
+                                src="15.jpg" class="rounded-full w-40 h-40">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 5 END -->
+
+        <!-- SECTION 6 (TESTIMONIALS) START -->
+        <section class="py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div
+                    class="inline-flex items-center gap-2 bg-gray-500/10 border border-gray-500/20 rounded-full px-3 py-1.5 mb-6">
+                    <span class="text-sm font-medium text-gray-300">- Testimonial -</span>
+                </div>
+                <h2 class="text-5xl font-bold tracking-tight">Our User Stories:<br>How We Made an <span
+                        class="text-gradient">Impact</span></h2>
+                <p class="mt-4 text-gray-400 max-w-2xl mx-auto">Explore user stories that highlight how we made a
+                    significant impact and transformed user experiences in meaningful ways.</p>
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+                    <div class="testimonial-card">
+                        <p class="text-gray-300">"I've never seen a tool like this. Creating endless short videos is a
+                            breeze, and the auto-generated captions and effects are perfect. A must-have for social
+                            media!"</p>
+                        <div class="flex items-center gap-4 mt-6 pt-6 border-t border-white/10">
+                            <img src="https://placehold.co/40x40/f87171/ffffff?text=SL" alt="Samantha Lee"
+                                class="w-10 h-10 rounded-full">
+                            <div>
+                                <p class="font-semibold text-white">Samantha Lee</p>
+                                <p class="text-sm text-gray-400">Social Media Manager</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="text-gray-300">"Creating short videos is effortless with this tool. It handles
+                            everything from captions to music, delivering fantastic results. A game-changer for social
+                            media!"</p>
+                        <div class="flex items-center gap-4 mt-6 pt-6 border-t border-white/10">
+                            <img src="https://placehold.co/40x40/60a5fa/ffffff?text=AT" alt="Avery Thompson"
+                                class="w-10 h-10 rounded-full">
+                            <div>
+                                <p class="font-semibold text-white">Avery Thompson</p>
+                                <p class="text-sm text-gray-400">Youtube Content Creator</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="text-gray-300">"This tool surpassed my expectations. It seamlessly manages captions
+                            and music, letting me focus on content. Efficient and user-friendly - I absolutely love it!"
+                        </p>
+                        <div class="flex items-center gap-4 mt-6 pt-6 border-t border-white/10">
+                            <img src="https://placehold.co/40x40/34d399/ffffff?text=TJ" alt="Taylor Johnson"
+                                class="w-10 h-10 rounded-full">
+                            <div>
+                                <p class="font-semibold text-white">Taylor Johnson</p>
+                                <p class="text-sm text-gray-400">Video Marketing Specialist</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 6 (TESTIMONIALS) END -->
+
+        <!-- SECTION 7 (CTA) START -->
+        <section class="pb-24">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="cta-card p-12 text-center relative">
+                    <div class="absolute inset-0 z-0">
+                        <div class="sparkle" style="top: 20%; left: 15%; animation-delay: 0s;"></div>
+                        <div class="sparkle" style="top: 80%; left: 25%; animation-delay: 1.5s;"></div>
+                        <div class="sparkle" style="top: 30%; left: 80%; animation-delay: 2.5s;"></div>
+                        <div class="sparkle" style="top: 75%; left: 90%; animation-delay: 3.5s;"></div>
+                    </div>
+                    <div class="relative z-10">
+                        <h2 class="text-5xl font-bold">Experience the Magic</h2>
+                        <p class="mt-4 text-gray-300 max-w-xl mx-auto">Create endless short videos simultaneously with
+                            automatic captions, effects, backgrounds, and music.</p>
+                        <div class="mt-8 flex gap-4 justify-center">
+                            <button class="btn btn-primary px-6 py-3">Try now <i data-feather="arrow-right"
+                                    class="w-4 h-4"></i></button>
+                            <button
+                                class="btn bg-transparent border-2 border-gray-500 text-gray-300 hover:bg-gray-700 px-6 py-3">Learn
+                                more <i data-feather="arrow-right" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SECTION 7 (CTA) END -->
+
+        <!-- FOOTER START -->
+        <footer class="border-t border-white/10 py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-6 gap-8">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-8 h-8 text-purple-400" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                        <span class="text-2xl font-bold">VidGenie</span>
+                    </div>
+                </div>
+                <div class="col-span-1">
+                    <h4 class="font-semibold text-white mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Example</a></li>
+                        <li><a href="#" class="hover:text-white">Updates</a></li>
+                        <li><a href="#" class="hover:text-white">Status</a></li>
+                        <li><a href="#" class="hover:text-white">About</a></li>
+                    </ul>
+                </div>
+                <div class="col-span-1">
+                    <h4 class="font-semibold text-white mb-4">Product</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Example</a></li>
+                    </ul>
+                </div>
+                <div class="col-span-1">
+                    <h4 class="font-semibold text-white mb-4">Legal</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="col-span-1">
+                    <h4 class="font-semibold text-white mb-4">Social</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Discord</a></li>
+                        <li><a href="#" class="hover:text-white">Instagram</a></li>
+                        <li><a href="#" class="hover:text-white">Twitter (X)</a></li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+        <!-- FOOTER END -->
+
+    </div>
+
+    <!-- Swiper.js JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        feather.replace();
+
+        const waveformContainer = document.querySelector('.waveform');
+        if (waveformContainer) {
+            const bars = 70;
+            for (let i = 0; i < bars; i++) {
+                const bar = document.createElement('div');
+                bar.classList.add('waveform-bar');
+                bar.style.height = `${Math.random() * 90 + 10}%`;
+                bar.style.animationDelay = `${Math.random() * 0.5}s`;
+                waveformContainer.appendChild(bar);
+            }
+        }
+
+
+        var swiper = new Swiper('.swiper-coverflow', {
+            effect: 'coverflow',
+            grabCursor: true,
+            centeredSlides: true,
+            slidesPerView: 'auto',
+            loop: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false,
+            },
+            coverflowEffect: {
+                rotate: 0,
+                stretch: 80,
+                depth: 200,
+                modifier: 1,
+                slideShadows: false,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+        });
+    </script>
+</body>
+
+</html>
